@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.0...throttle_machines/v0.5.1) (2026-12-16)
+
+
+### Features
+
+* return the retry hint with a keyed refusal ([cd2235d](https://github.com/seuros/throttle_machines/commit/cd2235d9e4f2f154476ec697ebed02ddc4d6133d))
+
 ## [0.5.0](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.4.3...throttle_machines/v0.5.0) (2026-11-16)
 
 
