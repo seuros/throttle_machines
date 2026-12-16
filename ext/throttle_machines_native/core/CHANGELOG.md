@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/seuros/throttle_machines/compare/throttle-machines-v0.6.0...throttle-machines-v0.6.1) (2026-11-24)
+
+
+### Features
+
+* return the retry hint with a keyed refusal ([cd2235d](https://github.com/seuros/throttle_machines/commit/cd2235d9e4f2f154476ec697ebed02ddc4d6133d))
+
 ## [0.6.0](https://github.com/seuros/throttle_machines/compare/throttle-machines-v0.5.0...throttle-machines-v0.6.0) (2026-11-16)
 
 
