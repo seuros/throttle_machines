@@ -175,10 +175,35 @@ impl<K: Hash + Eq, S: BuildHasher> KeyedGcra<K, S> {
         K: Borrow<Q>,
         Q: Hash + Eq + ToOwned<Owned = K> + ?Sized,
     {
+        self.check_with_retry_after(key, now)
+            .map_err(|(reason, _)| reason)
+    }
+
+    /// Admit one call, returning the same success count as [`check`](Self::check).
+    ///
+    /// # Errors
+    ///
+    /// Returns the refusal and its retry hint from the same shard lock. The
+    /// hint is `Duration::MAX` when no later admission can fit. For
+    /// [`Refusal::Full`], it is the wait until the shard's next sweep, not a
+    /// promise that the key will be admitted then.
+    pub fn check_with_retry_after<Q>(
+        &self,
+        key: &Q,
+        now: Duration,
+    ) -> Result<u64, (Refusal, Duration)>
+    where
+        K: Borrow<Q>,
+        Q: Hash + Eq + ToOwned<Owned = K> + ?Sized,
+    {
+        let admit = |gcra: &mut Gcra| {
+            gcra.check(now)
+                .map_err(|reason| (reason, gcra.retry_after(now)))
+        };
         let mut shard = self.shard(key);
         let left = if let Some(tat) = shard.tats.get_mut(key) {
             let mut gcra = Gcra::restored(self.policy, *tat);
-            let left = gcra.check(now)?;
+            let left = admit(&mut gcra)?;
             *tat = gcra.tat();
             left
         } else {
@@ -187,11 +212,14 @@ impl<K: Hash + Eq, S: BuildHasher> KeyedGcra<K, S> {
                 // it only reschedules the next sweep.
                 shard.sweep_due(now);
                 if shard.tats.len() >= self.max_keys_per_shard.get() {
-                    return Err(Refusal::Full);
+                    let delay = shard
+                        .next_sweep
+                        .map_or(Duration::ZERO, |at| at.saturating_sub(now));
+                    return Err((Refusal::Full, delay));
                 }
             }
             let mut gcra = Gcra::new(self.policy);
-            let left = gcra.check(now)?;
+            let left = admit(&mut gcra)?;
             shard.tats.insert(key.to_owned(), gcra.tat());
             left
         };

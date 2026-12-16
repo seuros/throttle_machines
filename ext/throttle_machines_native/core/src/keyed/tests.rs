@@ -46,7 +46,10 @@ fn a_refusal_keeps_the_tat_and_reports_retry_after() {
     for _ in 0..3 {
         limiter.check("alice", ms(1000)).unwrap();
     }
-    assert_eq!(limiter.check("alice", ms(1000)), Err(Refusal::Throttled));
+    assert_eq!(
+        limiter.check_with_retry_after("alice", ms(1000)),
+        Err((Refusal::Throttled, ms(100)))
+    );
     let wait = limiter.retry_after("alice", ms(1000));
     assert_eq!(wait, ms(100));
     assert_eq!(limiter.check("alice", ms(1000) + wait), Ok(0));
@@ -119,14 +122,17 @@ fn an_identity_spray_cannot_pass_the_cap_or_reset_tracked_keys() {
 fn a_full_shard_reclaims_recovered_keys_before_refusing() {
     let limiter = bounded(1);
     limiter.check(&1, ms(1000)).unwrap();
-    assert_eq!(limiter.check(&2, ms(1050)), Err(Refusal::Full));
+    assert_eq!(
+        limiter.check_with_retry_after(&2, ms(1050)),
+        Err((Refusal::Full, ms(50)))
+    );
     assert_eq!(
         limiter.peek(&2, ms(1100)),
         Ok(3),
         "peek sees the slot check would free"
     );
     assert_eq!(limiter.len(), 1, "peek reclaims nothing");
-    assert_eq!(limiter.check(&2, ms(1100)), Ok(2));
+    assert_eq!(limiter.check_with_retry_after(&2, ms(1100)), Ok(2));
     assert_eq!(limiter.len(), 1);
 }
 
@@ -212,7 +218,10 @@ fn an_admission_past_the_end_of_time_tracks_nothing() {
     let limiter = limiter();
     let end = Duration::MAX.saturating_sub(ms(50));
     assert_eq!(limiter.peek("alice", end), Err(Refusal::Overflow));
-    assert_eq!(limiter.check("alice", end), Err(Refusal::Overflow));
+    assert_eq!(
+        limiter.check_with_retry_after("alice", end),
+        Err((Refusal::Overflow, Duration::MAX))
+    );
     assert!(limiter.is_empty());
     assert_eq!(limiter.retry_after("alice", end), Duration::MAX);
 }
