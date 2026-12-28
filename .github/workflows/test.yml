@@ -36,7 +36,7 @@ jobs:
           mise_toml: |
             [tools]
             ruby = "4.0"
-            rust = { version = "1.99", components = "clippy,rustfmt" }
+            rust = { version = "1.100.1", components = "clippy,rustfmt" }
 
       # `std` only adds KeyedGcra; lint and test the core with and without it.
       - name: Reject path-sourced sibling crates in Cargo.lock
@@ -74,7 +74,7 @@ jobs:
         with:
           mise_toml: |
             [tools]
-            rust = { version = "1.99", components = "clippy", targets = "thumbv7em-none-eabihf" }
+            rust = { version = "1.100.1", components = "clippy", targets = "thumbv7em-none-eabihf" }
 
       - name: Locate the core crate
         id: crates
@@ -100,7 +100,7 @@ jobs:
           mise_toml: |
             [tools]
             ruby = "4.0"
-            rust = { version = "1.99", components = "clippy,rustfmt" }
+            rust = { version = "1.100.1", components = "clippy,rustfmt" }
 
       - name: Cache gems
         uses: actions/cache@v6
