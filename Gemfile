@@ -34,5 +34,5 @@ gem 'rake-compiler', '~> 1.3'
 gem 'rbs', '~> 3.0'
 
 platforms :mri do
-  gem 'padded_cell', '~> 0.2' # Fork-per-test runner for `rake test` (CRuby only)
+  gem 'padded_cell', '~> 0.6' # Fork-per-test runner for `rake test` (CRuby only)
 end
