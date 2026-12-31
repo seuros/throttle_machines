@@ -31,7 +31,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'activesupport', '>= 8.1'
   spec.add_dependency 'concurrent-ruby', '~> 1.3'
   spec.add_dependency 'rack', '~> 3.0'
-  spec.add_dependency 'rb_sys', '~> 0.9', '>= 0.9.130'
   spec.add_dependency 'zeitwerk', '~> 2.7'
 
   # Ecosystem dependencies
@@ -40,4 +39,16 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'deadline_machines', '>= 0.2.0'
 
   spec.required_ruby_version = '>= 4.0.0'
+
+  # Set by gems:native: one binary per staged Ruby ABI, nothing to compile.
+  if (platform = ENV.fetch('NATIVE_GEM_PLATFORM', nil))
+    abis = Dir['lib/throttle_machines_native/[0-9]*/'].map { Gem::Version.new(File.basename(it)) }.sort
+    spec.platform = Gem::Platform.new(platform)
+    spec.files = spec.files.reject { it.start_with?('ext/', 'Cargo.') }
+    spec.files += Dir['lib/throttle_machines_native/[0-9]*/throttle_machines_native.{so,bundle}']
+    spec.extensions = []
+    spec.required_ruby_version = [">= #{abis.first}", "< #{abis.last.segments[0]}.#{abis.last.segments[1] + 1}.dev"]
+  else
+    spec.add_dependency 'rb_sys', '~> 0.9', '>= 0.9.130'
+  end
 end
