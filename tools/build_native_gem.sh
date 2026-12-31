@@ -26,7 +26,7 @@ if ! command -v upkg >/dev/null 2>&1; then
 fi
 
 if [ -f /etc/alpine-release ]; then
-  upkg install build-base clang-dev curl git
+  upkg install build-base clang-dev curl git yaml-dev
   # musl targets link statically by default; a Ruby extension must be dynamic.
   export RUSTFLAGS="-C target-feature=-crt-static"
 else
