@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.4](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.3...throttle_machines/v0.5.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* check that the RubyGems index lists every platform gem ([67acb31](https://github.com/seuros/throttle_machines/commit/67acb31fab6122013fc66f9984d7c61338681c00))
+
 ## [0.5.3](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.2...throttle_machines/v0.5.3) (2026-12-31)
 
 
