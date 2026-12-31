@@ -69,11 +69,9 @@ end
 # above and defines the gates over them (Gcra, TokenBucket, FixedWindow),
 # so they must exist first.
 # Platform gems ship a binary per Ruby ABI; a source build leaves just one.
-begin
-  require "throttle_machines_native/#{RUBY_VERSION[/\A\d+\.\d+/]}/throttle_machines_native"
-rescue LoadError
-  require 'throttle_machines_native/throttle_machines_native'
-end
+shipped = File.join(__dir__, 'throttle_machines_native', RUBY_VERSION[/\A\d+\.\d+/],
+                    "throttle_machines_native.#{RbConfig::CONFIG['DLEXT']}")
+require File.exist?(shipped) ? shipped : 'throttle_machines_native/throttle_machines_native'
 
 module ThrottleMachines
   private_class_method :__gcra_policy, :__token_bucket_policy, :__fixed_window_policy, :__gcra_per,
