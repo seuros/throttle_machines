@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.5](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.4...throttle_machines/v0.5.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise the breaker_machines floor to 0.30.5, chrono_machines to 0.13.3 and deadline_machines to 0.2.3 ([ccb3ea4](https://github.com/seuros/throttle_machines/commit/ccb3ea407171eb74fda9c58e93d3addcd50ea4e0))
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([7355ef2](https://github.com/seuros/throttle_machines/commit/7355ef2dc785656af35d0ecbabed417f4480d783))
+
 ## [0.5.4](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.3...throttle_machines/v0.5.4) (2026-12-31)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/seuros/throttle_machines/compare/throttle-machines-v0.6.1...throttle-machines-v0.6.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([7355ef2](https://github.com/seuros/throttle_machines/commit/7355ef2dc785656af35d0ecbabed417f4480d783))
+
 ## [0.6.1](https://github.com/seuros/throttle_machines/compare/throttle-machines-v0.6.0...throttle-machines-v0.6.1) (2026-11-24)
 
 
