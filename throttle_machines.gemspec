@@ -34,9 +34,9 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'zeitwerk', '~> 2.7'
 
   # Ecosystem dependencies
-  spec.add_dependency 'breaker_machines', '>= 0.28.0'
-  spec.add_dependency 'chrono_machines', '>= 0.13.0'
-  spec.add_dependency 'deadline_machines', '>= 0.2.0'
+  spec.add_dependency 'breaker_machines', '>= 0.30.5'
+  spec.add_dependency 'chrono_machines', '>= 0.13.3'
+  spec.add_dependency 'deadline_machines', '>= 0.2.3'
 
   spec.required_ruby_version = '>= 4.0.0'
 
