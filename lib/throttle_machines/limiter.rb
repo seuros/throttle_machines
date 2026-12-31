@@ -114,7 +114,6 @@ module ThrottleMachines
 
     def validate_algorithm!
       raise RangeError, "Unknown algorithm: #{@algorithm.inspect}" unless ALGORITHMS.include?(@algorithm)
-      return unless @storage.respond_to?(:supports?)
       return if @storage.supports?(@algorithm)
 
       raise RangeError, "#{@storage.class} does not support the #{@algorithm.inspect} algorithm"
