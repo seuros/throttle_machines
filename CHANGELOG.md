@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.1...throttle_machines/v0.5.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* ship Ruby 4.1 binaries in the platform gems ([339d23e](https://github.com/seuros/throttle_machines/commit/339d23e1ccb11cda1bf24aad56cdc711c66a63bc))
+
 ## [0.5.1](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.0...throttle_machines/v0.5.1) (2026-12-16)
 
 
