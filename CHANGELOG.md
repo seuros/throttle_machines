@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.6](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.5...throttle_machines/v0.5.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* report why a shipped native binary failed to load ([ecc287b](https://github.com/seuros/throttle_machines/commit/ecc287bfb081cb4e7ce66126e3992825e950db3a))
+
 ## [0.5.5](https://github.com/seuros/throttle_machines/compare/throttle_machines/v0.5.4...throttle_machines/v0.5.5) (2026-12-31)
 
 
